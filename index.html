@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف مباركة | ماجد & مارينا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fbf8f2;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --gold: #b58d3d;
+      --gold-dark: #7d5b18;
+      --gold-soft: #ead7ad;
+      --rose-soft: #f6e7e4;
+      --text: #28221b;
+      --muted: #6b5f52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(181, 141, 61, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(181, 141, 61, 0.09) 0%, transparent 45%);
+      color: var(--text);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الغلاف الملكية المستوحاة من الدعوة المرجعية */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(145deg, #fdfaf4 0%, #f2e4c6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #cover.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .cover-box {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--gold);
+      outline: 3px solid var(--gold-soft);
+      outline-offset: -9px;
+      border-radius: 22px;
+      padding: 36px 24px;
+      max-width: 410px;
+      width: 100%;
+      box-shadow: 0 22px 50px rgba(125, 91, 24, 0.16);
+    }
+
+    .top-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .monogram {
+      font-family: 'Cinzel', serif;
+      font-size: 2.05rem;
+      color: var(--gold-dark);
+      letter-spacing: 4px;
+      margin: 8px 0 6px;
+    }
+
+    .names-en {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.75rem;
+      color: var(--gold-dark);
+      line-height: 1.2;
+      margin: 6px 0;
+    }
+
+    .names-ar {
+      font-family: 'Amiri', serif;
+      font-size: 2.05rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .date-txt {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c79f4e, #7d5b18);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(125, 91, 24, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(125, 91, 24, 0.36);
+    }
+
+    .tap-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* شريط التنقل العلوي */
+    nav {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 640px;
+      margin: 14px auto 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold-soft);
+      border-radius: 50px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(125, 91, 24, 0.08);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 20px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    nav a:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* حاوية المحتوى والانتقالات */
+    .wrap {
+      max-width: 630px;
+      margin: 0 auto;
+      padding: 10px 16px 95px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 32px 22px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(181, 141, 61, 0.09);
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .photo-frame {
+      width: 215px;
+      height: 270px;
+      margin: 0 auto 20px;
+      padding: 6px;
+      border: 2px solid var(--gold);
+      border-radius: 112px 112px 18px 18px;
+      background: var(--bg-cream);
+      box-shadow: 0 12px 28px rgba(125, 91, 24, 0.14);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 105px 105px 14px 14px;
+      display: block;
+    }
+
+    /* حركة ظهور الآية الكريمة */
+    .verse-box {
+      padding: 16px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf9, #faf3e4);
+      border: 1px solid rgba(181, 141, 61, 0.28);
+      margin: 10px auto 16px;
+      max-width: 520px;
+    }
+
+    .verse {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      filter: blur(2px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 1.15s ease;
+    }
+
+    .card.show .verse {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      animation: verseGlow 3.4s ease-in-out 1.15s infinite;
+    }
+
+    @keyframes verseGlow {
+      0%, 100% { text-shadow: 0 0 0 rgba(181, 141, 61, 0); }
+      50% { text-shadow: 0 4px 16px rgba(181, 141, 61, 0.25); }
+    }
+
+    .ref {
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+
+    .line {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto;
+    }
+
+    h2, h3 {
+      font-family: 'Amiri', serif;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    h2 { font-size: 2.35rem; }
+    h3 { font-size: 1.8rem; }
+
+    /* بطاقة تشريف الدعوة */
+    .royal-panel {
+      position: relative;
+      background: linear-gradient(180deg, #fffefb 0%, #fbf5e8 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 26px 18px;
+      margin-top: 6px;
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.8), inset 0 0 0 5px var(--gold-soft);
+    }
+
+    .panel-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--rose-soft);
+      border: 1px solid var(--gold-soft);
+      padding: 3px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .honor-names {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .honor-copy {
+      font-family: 'Amiri', serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    /* العداد */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .box {
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 4px;
+    }
+
+    .num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      display: block;
+    }
+
+    .lbl { font-size: 0.82rem; color: var(--muted); }
+
+    .sub-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 9px 22px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-dark);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .map-link:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* الدعوة الشاملة المجمعة بتصميم كارت فاخر مطابق للغلاف */
+    .master-card {
+      background: linear-gradient(150deg, #fffdf9 0%, #f7ebd2 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 18px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(125, 91, 24, 0.15);
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .master-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .master-frame {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--gold);
+      outline: 3px solid var(--gold-soft);
+      outline-offset: -8px;
+      border-radius: 18px;
+      padding: 26px 18px;
+    }
+
+    .master-couple-en {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.35rem;
+      color: var(--gold-dark);
+      line-height: 1.15;
+    }
+
+    .master-couple-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .master-inner {
+      background: #fcf9f3;
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: right;
+      margin-top: 14px;
+    }
+
+    .master-row {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--gold-soft);
+      font-size: 0.96rem;
+    }
+
+    .master-row:last-child {
+      border-bottom: none;
+    }
+
+    .print-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #c79f4e, #7d5b18);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(125, 91, 24, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: right;
+      margin-top: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 10px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      background: var(--bg-cream);
+    }
+
+    /* أزرار الصوت العائمة */
+    .audio-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+
+    .audio-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--gold-dark);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .fly {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 20;
+      animation: up 7s linear forwards;
+    }
+
+    @keyframes up {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-105vh); opacity: 0; }
+    }
+
+    @media print {
+      #cover, nav, .audio-bar, .print-btn, #sec-rsvp, #sec2, #sec3, #sec-honor, #sec1 {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .master-card {
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="sound.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="zaghroutaAudio" preload="auto">
+    <source src="zaghrouta.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="audio-bar">
+    <button class="audio-btn" type="button" onclick="toggleMusic()" id="musicBtn" title="الأغنية">🔊</button>
+    <button class="audio-btn" type="button" onclick="playZaghrouta()" title="زغروطة">🎉</button>
+  </div>
+
+  <!-- الغلاف -->
+  <div id="cover">
+    <div class="cover-box">
+      <div class="top-tag">Special Invitation • Holy Matrimony</div>
+      <div class="monogram">M &amp; M</div>
+      <div class="names-en">Maged &amp; Marina</div>
+      <div class="names-ar">✨ ماجد 💕 مارينا ✨</div>
+      <div class="date-txt">31 . 01 . 2027</div>
+      <button class="btn-gold" type="button" onclick="openInv()">✨ اضغط لفتح الدعوة المباركة ✨</button>
+      <div class="tap-hint">Tap to open the invitation</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <a href="#sec1">العروسان</a>
+      <a href="#sec-honor">تشريف الدعوة</a>
+      <a href="#sec2">العد التنازلي</a>
+      <a href="#sec3">الإكليل والقاعة</a>
+      <a href="#sec-summary">الدعوة الشاملة</a>
+      <a href="#sec-rsvp">التهنئة</a>
+    </nav>
+
+    <!-- العروسان والآية -->
+    <section id="sec1" class="card">
+      <div class="photo-frame">
+        <img src="couple.jpg" alt="Maged & Marina" onerror="this.style.border='2px dashed #b58d3d'" />
+      </div>
+      <div class="top-tag">Holy Matrimony</div>
+      <p style="font-weight:700; color:var(--gold-dark); margin-bottom:6px;">👑 دعوة لحضور صلاة الإكليل 👑</p>
+      <div class="verse-box">
+        <p class="verse">«فَالَّذِي جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ» ✝️</p>
+        <div class="ref">(متى ١٩: ٦)</div>
+      </div>
+      <div class="line"></div>
+      <p style="color:var(--muted); margin-bottom:8px;">بكل الحب والفرح نتشرف بدعوتكم لحضور حفل زفافنا:</p>
+      <h2>✨ ماجد 💕 مارينا ✨</h2>
+      <p style="font-family:'Cinzel',serif; color:var(--gold); letter-spacing:2px;">Maged &amp; Marina</p>
+    </section>
+
+    <!-- تشريف الدعوة: الأستاذ أيمن يوسف سليمان والأستاذ صموئيل إبراهيم -->
+    <section id="sec-honor" class="card">
+      <div class="royal-panel">
+        <span class="panel-badge">✨ تشريف الدعوة ✨</span>
+        <h3>بكل التقدير والترحيب</h3>
+        <div class="honor-names">الأستاذ أيمن يوسف سليمان &amp; الأستاذ صموئيل إبراهيم</div>
+        <p class="honor-copy">
+          يتشرف الأستاذ أيمن يوسف سليمان والأستاذ صموئيل إبراهيم بدعوة سيادتكم لحضور حفل زفاف ماجد ومارينا ومشاركتنا فرحتنا الغامرة في هذا اليوم المبارك.
+        </p>
+      </div>
+    </section>
+
+    <!-- العداد التنازلي -->
+    <section id="sec2" class="card">
+      <div class="top-tag">Save The Date</div>
+      <h3>العد التنازلي ليوم الإكليل (٣١ يناير ٢٠٢٧)</h3>
+      <div class="grid-4">
+        <div class="box"><span class="num" id="d">00</span><span class="lbl">يوم</span></div>
+        <div class="box"><span class="num" id="h">00</span><span class="lbl">ساعة</span></div>
+        <div class="box"><span class="num" id="m">00</span><span class="lbl">دقيقة</span></div>
+        <div class="box"><span class="num" id="s">00</span><span class="lbl">ثانية</span></div>
+      </div>
+    </section>
+
+    <!-- تفاصيل الإكليل والقاعة والحنة -->
+    <section id="sec3" class="card">
+      <div class="top-tag">Celebration Details</div>
+      <h3>مراسم الإكليل وحفل الزفاف</h3>
+      <div class="sub-card">
+        <p>📅 <strong>الموعد:</strong> الأحد ٣١ يناير ٢٠٢٧</p>
+        <p>⏰ <strong>التوقيت:</strong> الساعة ٨:٠٠ مساءً</p>
+        <p>⛪ <strong>الكنيسة:</strong> كنيسة السيدة العذراء مريم بإدفو</p>
+        <a class="map-link" href="https://maps.google.com/?q=كنيسة+السيدة+العذراء+مريم+ادفو" target="_blank">📍 موقع الكنيسة (إدفو)</a>
+      </div>
+      <div class="sub-card">
+        <p>🥂 <strong>حفل الزفاف والعشاء الاحتفالي:</strong> قاعة ليلتي - أسوان</p>
+        <a class="map-link" href="https://maps.google.com/?q=قاعة+ليلتي+اسوان" target="_blank">📍 موقع القاعة (أسوان)</a>
+      </div>
+      <div class="sub-card" style="margin-bottom:0;">
+        <p>🎉 <strong>حنة العروسة:</strong> الاثنين ٢٥ والثلاثاء ٢٦ يناير ٢٠٢٧</p>
+        <p>📍 <strong>المكان:</strong> أمام بيت العروسة - بني شقير، منفلوط، أسيوط</p>
+        <a class="map-link" href="https://maps.google.com/?q=بني+شقير+منفلوط+اسيوط" target="_blank">📍 موقع حنة العروسة على الخريطة</a>
+      </div>
+    </section>
+
+    <!-- الدعوة الشاملة المجمعة في النهاية بتصميم كارت فاخر -->
+    <section id="sec-summary" class="master-card">
+      <div class="master-frame">
+        <div class="top-tag">Wedding Invitation • Holy Matrimony</div>
+        <div class="monogram">M &amp; M</div>
+        <div class="master-couple-en">Maged &amp; Marina</div>
+        <div class="master-couple-ar">✨ ماجد 💕 مارينا ✨</div>
+        <p class="verse" style="opacity:1; transform:none; filter:none; font-size:1.22rem; margin-bottom:4px;">
+          «فَالَّذِي جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ» ✝️
+        </p>
+        <div class="ref" style="margin-bottom:10px;">(متى ١٩: ٦)</div>
+
+        <div class="master-inner">
+          <div class="master-row"><strong>🎩 تشريف الدعوة:</strong> الأستاذ أيمن يوسف سليمان والأستاذ صموئيل إبراهيم يدعوان سيادتكم لحضور الفرح</div>
+          <div class="master-row"><strong>📅 موعد الإكليل:</strong> الأحد ٣١ يناير ٢٠٢٧ — الساعة ٨:٠٠ مساءً</div>
+          <div class="master-row"><strong>⛪ صلاة الإكليل:</strong> كنيسة السيدة العذراء مريم بإدفو</div>
+          <div class="master-row"><strong>🥂 حفل الزفاف والعشاء الاحتفالي:</strong> قاعة ليلتي - أسوان</div>
+          <div class="master-row"><strong>🎉 ليالي الحنة:</strong> الاثنين ٢٥ والثلاثاء ٢٦ يناير ٢٠٢٧ — أمام بيت العروسة، بني شقير، منفلوط، أسيوط</div>
+        </div>
+
+        <button class="print-btn" type="button" onclick="window.print()">🖨️ حفظ أو طباعة الدعوة الشاملة</button>
+      </div>
+    </section>
+
+    <!-- تأكيد الحضور والتهنئة -->
+    <section id="sec-rsvp" class="card">
+      <div class="top-tag">Wishes &amp; RSVP</div>
+      <h3>تأكيد الحضور ورسالة للعروسين</h3>
+      <form onsubmit="sendWish(event)">
+        <input type="text" id="gName" placeholder="الاسم بالكامل" required />
+        <select id="gAtt">
+          <option>سأحضر بكل سرور ✨</option>
+          <option>سأحضر حنة العروسة في بني شقير 🌸</option>
+          <option>سأحضر الإكليل والفرح في إدفو وأسوان 🥂</option>
+          <option>أعتذر عن الحضور مع خالص التهاني</option>
+        </select>
+        <textarea id="gMsg" rows="3" placeholder="اكتب تهنئة أو دعوة حلوة لماجد ومارينا..."></textarea>
+        <button class="btn-gold" type="submit" style="border-radius:10px;">إرسال التهنئة</button>
+      </form>
+      <p id="wishDone" style="margin-top:10px; font-weight:700; color:var(--gold-dark);"></p>
+    </section>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const zaghAudio = document.getElementById('zaghroutaAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let playing = false;
+
+    function openInv() {
+      const cov = document.getElementById('cover');
+      cov.classList.add('hide');
+      setTimeout(() => { cov.style.display = 'none'; }, 820);
+
+      zaghAudio.play().then(() => {
+        zaghAudio.onended = () => startMusic();
+      }).catch(() => startMusic());
+
+      startFlying();
+      initSmoothReveal();
+    }
+
+    function startMusic() {
+      bgMusic.play().then(() => {
+        playing = true;
+        musicBtn.textContent = '🔊';
+      }).catch(() => {
+        playing = false;
+        musicBtn.textContent = '🔇';
+      });
+    }
+
+    function toggleMusic() {
+      if (playing) {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇';
+        playing = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊';
+          playing = true;
+        }).catch(() => {});
+      }
+    }
+
+    function playZaghrouta() {
+      zaghAudio.currentTime = 0;
+      zaghAudio.play().catch(() => {});
+    }
+
+    function initSmoothReveal() {
+      const items = document.querySelectorAll('.card, .master-card');
+      items.forEach((el, idx) => {
+        if (idx < 2) {
+          setTimeout(() => el.classList.add('show'), 250 + idx * 240);
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('show');
+            }
+          });
+        }, { threshold: 0.12 });
+
+        items.forEach(el => obs.observe(el));
+      } else {
+        items.forEach(el => el.classList.add('show'));
+      }
+    }
+
+    function startFlying() {
+      const icons = ['✨', '🤍', '🌸', '💍', '🥂', '👑'];
+      setInterval(() => {
+        const el = document.createElement('span');
+        el.className = 'fly';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 92 + '%';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+      }, 1100);
+    }
+
+    const target = new Date(2027, 0, 31, 20, 0, 0).getTime();
+    setInterval(() => {
+      const diff = target - Date.now();
+      if (diff <= 0) return;
+      document.getElementById('d').textContent = Math.floor(diff / 86400000);
+      document.getElementById('h').textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('m').textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('s').textContent = Math.floor((diff % 60000) / 1000);
+    }, 1000);
+
+    function sendWish(e) {
+      e.preventDefault();
+      const name = document.getElementById('gName').value;
+      document.getElementById('wishDone').textContent = 'شكراً لك يا ' + name + '! تم تسجيل تهنئتك لماجد ومارينا ❤️';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
